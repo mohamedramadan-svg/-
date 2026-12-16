@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محمد رمضان داود | Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top right, #2a0808, #0a0a0c 60%, #1a1205);
+            font-family: 'Cairo', sans-serif;
+            color: #fff;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* دوائر إضاءة في الخلفية */
+        .glow-1, .glow-2 {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: 0;
+            animation: float 6s ease-in-out infinite alternate;
+        }
+
+        .glow-1 {
+            background: rgba(220, 38, 38, 0.35);
+            top: 10%;
+            right: 15%;
+        }
+
+        .glow-2 {
+            background: rgba(234, 179, 8, 0.25);
+            bottom: 10%;
+            left: 15%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(-30px) scale(1.1); }
+        }
+
+        /* الكارت الرئيسي مع حركة 3D */
+        .card {
+            position: relative;
+            z-index: 1;
+            width: 370px;
+            padding: 35px 30px;
+            background: rgba(20, 20, 24, 0.75);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(234, 179, 8, 0.3);
+            border-radius: 28px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(220, 38, 38, 0.15);
+            transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        /* شارة الحالة */
+        .badge {
+            display: inline-block;
+            background: rgba(220, 38, 38, 0.2);
+            border: 1px solid #ef4444;
+            color: #fca5a5;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 50px;
+            margin-bottom: 18px;
+        }
+
+        /* الأفاتار */
+        .avatar-box {
+            position: relative;
+            width: 95px;
+            height: 95px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, #ef4444, #eab308);
+            box-shadow: 0 0 25px rgba(234, 179, 8, 0.4);
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            background: #121215;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 38px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(to left, #ffffff, #fde047);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        /* نص الكتابة التلقائية */
+        .typing-text {
+            color: #ef4444;
+            font-size: 15px;
+            font-weight: 600;
+            min-height: 24px;
+            margin-bottom: 18px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            background-color: #eab308;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* مهارات / تاجات */
+        .skills {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #d4d4d8;
+            transition: 0.3s;
+        }
+
+        .skill-tag:hover {
+            border-color: #eab308;
+            color: #fde047;
+            transform: translateY(-2px);
+        }
+
+        /* الأزرار */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: linear-gradient(45deg, #dc2626, #b91c1c);
+            border: 1px solid rgba(234, 179, 8, 0.4);
+            padding: 12px 20px;
+            border-radius: 14px;
+            color: white;
+            font-family: 'Cairo', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(220, 38, 38, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 25px rgba(220, 38, 38, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(234, 179, 8, 0.15);
+            border: 1px solid #eab308;
+            padding: 12px 16px;
+            border-radius: 14px;
+            color: #fde047;
+            font-family: 'Cairo', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #eab308;
+            color: #000;
+        }
+
+        #status-msg {
+            margin-top: 16px;
+            font-size: 13px;
+            color: #fde047;
+            min-height: 20px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+
+    <div class="card" id="card">
+        <div class="badge">🔥 Computer Science Student</div>
+        <div class="avatar-box">
+            <div class="avatar">💻</div>
+        </div>
+        <h1>محمد رمضان داود</h1>
+        <div class="typing-text"><span id="typed"></span><span class="cursor">|</span></div>
+
+        <div class="skills">
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">C Programming</span>
+            <span class="skill-tag">Web Design</span>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-primary" onclick="celebrate()">ابعت تحية ⚡</button>
+            <button class="btn-secondary" onclick="copyLink()">نسخ الرابط 🔗</button>
+        </div>
+
+        <div id="status-msg"></div>
+    </div>
+
+    <script>
+        // 1. تأثير الكتابة التلقائية المتغيرة
+        const phrases = [
+            "طالب علوم حاسب 🚀",
+            "مبرمج مواقع وتطبيقات 💻",
+            "مطور بلغة C و الويب ⚡"
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typedEl = document.getElementById("typed");
+
+        function typeEffect() {
+            const current = phrases[phraseIndex];
+            if (isDeleting) {
+                typedEl.textContent = current.substring(0, charIndex--);
+            } else {
+                typedEl.textContent = current.substring(0, charIndex++);
+            }
+
+            let speed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === current.length + 1) {
+                speed = 1500;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                speed = 400;
+            }
+            setTimeout(typeEffect, speed);
+        }
+        typeEffect();
+
+        // 2. حركة 3D للكارت مع الماوس
+        const card = document.getElementById("card");
+        document.addEventListener("mousemove", (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        document.addEventListener("mouseleave", () => {
+            card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        });
+
+        // 3. تفاعل الأزرار
+        let likes = 0;
+        function celebrate() {
+            likes++;
+            const msg = document.getElementById("status-msg");
+            msg.innerText = `تسلم يا زميلي! وصلت ${likes} تحية 🔥✨`;
+        }
+
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href);
+            const msg = document.getElementById("status-msg");
+            msg.innerText = "تم نسخ رابط الموقع! ابعته لصحابك 🚀";
+        }
+    </script>
+
+</body>
+</html>
